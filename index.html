@@ -19,257 +19,373 @@
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow">Publikasi Vercel</div>
-          <h1 id="hero-title">Dashboard Inklusi Digital Desa</h1>
-          <p id="hero-subtitle">
-            Versi web statis untuk publikasi hasil olah data, lengkap dengan ringkasan desa, analisis lanjutan,
-            dan unduhan data pendukung.
-          </p>
-          <div class="hero-meta" id="hero-meta"></div>
-        </div>
-        <div class="hero-brand">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
           <img src="./assets/logo-banner2.png" alt="Logo dashboard" />
+          <div>
+            <div class="sidebar-kicker">Dashboard Streamlit</div>
+            <h1>Inklusi Digital Desa</h1>
+          </div>
         </div>
-      </header>
 
-      <nav class="section-nav">
-        <button class="nav-chip is-active" data-section="ringkasan">Ringkasan</button>
-        <button class="nav-chip" data-section="desa">Desa</button>
-        <button class="nav-chip" data-section="analisis">Analisis Lanjutan</button>
-        <button class="nav-chip" data-section="variabel">Penjelasan Variabel</button>
-      </nav>
+        <div class="sidebar-block">
+          <h2>Pengaturan dashboard</h2>
+          <p>
+            Ini adalah versi statis yang dipublikasikan untuk Vercel. Tampilan dibuat mendekati versi Streamlit,
+            sementara data disajikan dari hasil olah yang sudah siap pakai.
+          </p>
+        </div>
 
-      <main class="content-stack">
-        <section id="ringkasan" class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="section-kicker">Ringkasan</p>
-              <h2>Gambaran umum hasil olah data</h2>
-            </div>
-            <p class="section-note">Bagian ini merangkum ukuran dataset, rata-rata skor, dan distribusi kategori utama.</p>
+        <div class="sidebar-block">
+          <h2>Navigasi cepat</h2>
+          <div class="sidebar-nav">
+            <button class="sidebar-link is-active" data-section="ringkasan">Ringkasan</button>
+            <button class="sidebar-link" data-section="rumah-tangga">Rumah Tangga</button>
+            <button class="sidebar-link" data-section="desa">Desa</button>
+            <button class="sidebar-link" data-section="analisis">Analisis Lanjutan</button>
+            <button class="sidebar-link" data-section="variabel">Penjelasan Variabel</button>
+            <button class="sidebar-link" data-section="tabel">Eksplorasi Tabel</button>
           </div>
+        </div>
 
-          <div class="stat-grid" id="summary-cards"></div>
+        <div class="sidebar-block" id="sidebar-source-meta"></div>
 
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>Komposisi warga menurut IID-RT</h3>
-              </div>
-              <div class="chart-frame" id="chart-person-distribution"></div>
-            </article>
+        <div class="sidebar-block">
+          <h2>Unduhan cepat</h2>
+          <div class="sidebar-downloads" id="sidebar-downloads"></div>
+        </div>
+      </aside>
 
-            <article class="card">
-              <div class="card-header">
-                <h3>Ringkasan pengolahan</h3>
-              </div>
-              <div class="table-frame" id="table-processing-summary"></div>
-            </article>
+      <main class="main-shell">
+        <header class="hero-shell">
+          <div class="hero-kicker">Publikasi Vercel</div>
+          <h1 class="hero-title" id="hero-title">Dashboard Inklusi Digital Desa</h1>
+          <div class="hero-subtitle" id="hero-subtitle">
+            Versi web statis untuk publikasi hasil olah data, lengkap dengan grafik, tabel, dan unduhan analisis
+            lanjutan.
           </div>
-        </section>
+          <div class="hero-badges" id="hero-meta"></div>
+        </header>
 
-        <section id="desa" class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="section-kicker">Desa</p>
-              <h2>Profil skor pada tingkat desa</h2>
+        <div class="small-muted" id="hero-workbook-note"></div>
+
+        <nav class="tab-list main-nav" aria-label="Navigasi utama">
+          <button class="tab-chip is-active" data-section="ringkasan">Ringkasan</button>
+          <button class="tab-chip" data-section="rumah-tangga">Rumah Tangga</button>
+          <button class="tab-chip" data-section="desa">Desa</button>
+          <button class="tab-chip" data-section="analisis">Analisis Lanjutan</button>
+          <button class="tab-chip" data-section="variabel">Penjelasan Variabel</button>
+          <button class="tab-chip" data-section="tabel">Eksplorasi Tabel</button>
+        </nav>
+
+        <div class="content-stack">
+          <section id="ringkasan" class="section-card">
+            <span class="pill-note">Ringkasan utama</span>
+            <div class="section-note">
+              Lihat gambaran umum skor indeks, distribusi warga, dan catatan hasil pengolahan dalam format publikasi
+              statis yang mendekati tampilan Streamlit.
             </div>
-            <p class="section-note">Fokus pada posisi IID desa, profil dimensi, dan sebaran IKD antar desa.</p>
-          </div>
+            <div class="metric-grid" id="summary-cards"></div>
 
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>10 desa dengan IID tertinggi</h3>
-              </div>
-              <div class="chart-frame" id="chart-top-desa"></div>
-            </article>
+            <div class="chart-grid two-up">
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Komposisi warga menurut IID-RT</h3>
+                </div>
+                <div class="chart-frame" id="chart-person-distribution"></div>
+              </article>
 
-            <article class="card">
-              <div class="card-header">
-                <h3>10 desa dengan IID terendah</h3>
-              </div>
-              <div class="chart-frame" id="chart-bottom-desa"></div>
-            </article>
-          </div>
-
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>Profil rata-rata dimensi desa</h3>
-              </div>
-              <div class="chart-frame" id="chart-dimension-profile"></div>
-            </article>
-
-            <article class="card">
-              <div class="card-header">
-                <h3>Sebaran desa menurut kuartil IKD</h3>
-              </div>
-              <div class="chart-frame" id="chart-ikd-quartile"></div>
-            </article>
-          </div>
-
-          <article class="card">
-            <div class="card-header between">
-              <div>
-                <h3>Komposisi kategori IID-RT per desa</h3>
-                <p class="helper-text">Menampilkan desa dengan jumlah rumah tangga terbanyak.</p>
-              </div>
-              <label class="inline-control">
-                <span>Jumlah desa</span>
-                <select id="top-desa-count">
-                  <option value="5">5</option>
-                  <option value="10" selected>10</option>
-                  <option value="15">15</option>
-                  <option value="20">20</option>
-                </select>
-              </label>
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Ringkasan pengolahan</h3>
+                </div>
+                <div class="table-frame" id="table-processing-summary"></div>
+              </article>
             </div>
-            <div class="chart-frame tall" id="chart-desa-distribution"></div>
-          </article>
+          </section>
 
-          <article class="card">
-            <div class="card-header between">
-              <div>
-                <h3>Daftar indeks desa</h3>
-                <p class="helper-text">Cari desa atau kode untuk mempersempit tabel.</p>
-              </div>
-              <label class="inline-search">
-                <span>Cari desa</span>
-                <input id="desa-search" type="search" placeholder="Contoh: jonggon" />
-              </label>
+          <section id="rumah-tangga" class="section-card">
+            <span class="pill-note">Rumah tangga</span>
+            <div class="section-note">
+              Versi Vercel menampilkan ringkasan agregat rumah tangga. Detail mikro dan alur upload file tetap
+              tersedia pada versi Streamlit lokal.
             </div>
-            <div class="table-frame" id="table-desa-index"></div>
-          </article>
-        </section>
 
-        <section id="analisis" class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="section-kicker">Analisis Lanjutan</p>
-              <h2>Fokus pada dimensi, indikator, IID, dan IKD</h2>
+            <div class="metric-grid four-up" id="household-metrics"></div>
+
+            <div class="chart-grid two-up">
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Sebaran warga menurut kategori IID-RT</h3>
+                </div>
+                <div class="table-frame" id="table-person-distribution"></div>
+              </article>
+
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Ringkasan ketimpangan keseluruhan</h3>
+                </div>
+                <div class="table-frame" id="table-overall-inequality"></div>
+              </article>
             </div>
-            <p class="section-note">
-              Versi publik ini mengikuti logika bahwa IKD adalah komplemen dari IID. Karena itu analisis lanjutan
-              menitikberatkan pada daya jelas indikator terhadap IID desa serta sensitivitas perubahan IID dan IKD.
-            </p>
-          </div>
+          </section>
 
-          <article class="card">
-            <div class="card-header between">
-              <div>
-                <h3>Unduhan data analisis lanjutan</h3>
-                <p class="helper-text">Siap diunduh langsung dari web publik.</p>
-              </div>
+          <section id="desa" class="section-card">
+            <span class="pill-note">Desa</span>
+            <div class="section-note">
+              Fokus pada posisi IID desa, profil dimensi, sebaran kuartil IKD, serta komposisi kategori IID-RT antar
+              desa.
             </div>
-            <div class="download-grid" id="download-links"></div>
-          </article>
 
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>Determinasi dimensi terhadap IID desa</h3>
-              </div>
-              <div class="chart-frame" id="chart-dimension-determinant"></div>
-            </article>
+            <div class="chart-grid two-up">
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>10 desa dengan IID tertinggi</h3>
+                </div>
+                <div class="chart-frame" id="chart-top-desa"></div>
+              </article>
 
-            <article class="card">
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>10 desa dengan IID terendah</h3>
+                </div>
+                <div class="chart-frame" id="chart-bottom-desa"></div>
+              </article>
+            </div>
+
+            <div class="chart-grid two-up">
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Profil rata-rata dimensi pada tingkat desa</h3>
+                </div>
+                <div class="chart-frame" id="chart-dimension-profile"></div>
+              </article>
+
+              <article class="card-shell">
+                <div class="card-header">
+                  <h3>Sebaran desa berdasarkan IKD kuartil</h3>
+                </div>
+                <div class="chart-frame" id="chart-ikd-quartile"></div>
+              </article>
+            </div>
+
+            <article class="card-shell">
               <div class="card-header between">
                 <div>
-                  <h3>Determinasi variabel</h3>
+                  <h3>Komposisi kategori IID-RT per desa</h3>
+                  <p class="helper-text">Menampilkan desa dengan jumlah rumah tangga terbanyak.</p>
                 </div>
-                <div class="control-group">
-                  <label class="inline-control">
-                    <span>Dimensi</span>
-                    <select id="variable-dimension-filter"></select>
-                  </label>
-                  <label class="inline-control">
-                    <span>Metrik</span>
-                    <select id="variable-metric-filter"></select>
-                  </label>
-                </div>
-              </div>
-              <div class="chart-frame" id="chart-variable-determinant"></div>
-            </article>
-          </div>
-
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>Sensitivitas OAT</h3>
-                <p class="helper-text">+1 poin pada dimensi, lalu dibaca sebagai perubahan relatif IID dan IKD.</p>
-              </div>
-              <div class="chart-frame" id="chart-oat"></div>
-            </article>
-
-            <article class="card">
-              <div class="card-header between">
-                <div>
-                  <h3>Kontribusi Shapley indikator</h3>
-                </div>
-                <div class="control-group">
-                  <label class="inline-control">
-                    <span>Dimensi</span>
-                    <select id="shapley-dimension-filter"></select>
-                  </label>
-                  <label class="inline-control">
-                    <span>Metrik</span>
-                    <select id="shapley-metric-filter"></select>
-                  </label>
-                </div>
-              </div>
-              <div class="chart-frame" id="chart-shapley"></div>
-            </article>
-          </div>
-
-          <div class="chart-grid two-up">
-            <article class="card">
-              <div class="card-header">
-                <h3>Tabel sensitivitas OAT</h3>
-              </div>
-              <div class="table-frame" id="table-oat"></div>
-            </article>
-
-            <article class="card">
-              <div class="card-header">
-                <h3>Tabel Shapley</h3>
-              </div>
-              <div class="table-frame" id="table-shapley"></div>
-            </article>
-          </div>
-        </section>
-
-        <section id="variabel" class="panel">
-          <div class="panel-heading">
-            <div>
-              <p class="section-kicker">Variabel</p>
-              <h2>Kamus indikator dan dimensi</h2>
-            </div>
-            <p class="section-note">Pakai filter cepat untuk membaca definisi, sumber nilai, dan aturan skoring.</p>
-          </div>
-
-          <article class="card">
-            <div class="card-header between">
-              <div>
-                <h3>Penjelasan variabel</h3>
-              </div>
-              <div class="control-group">
                 <label class="inline-control">
-                  <span>Dimensi</span>
-                  <select id="variable-glossary-dimension"></select>
-                </label>
-                <label class="inline-search">
-                  <span>Cari</span>
-                  <input id="variable-glossary-search" type="search" placeholder="Contoh: akses internet" />
+                  <span>Jumlah desa</span>
+                  <select id="top-desa-count">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                  </select>
                 </label>
               </div>
+              <div class="chart-frame tall" id="chart-desa-distribution"></div>
+            </article>
+
+            <article class="card-shell">
+              <div class="card-header between">
+                <div>
+                  <h3>Preview indeks desa</h3>
+                  <p class="helper-text">Cari desa atau kode untuk mempersempit tabel.</p>
+                </div>
+                <label class="inline-search">
+                  <span>Cari desa</span>
+                  <input id="desa-search" type="search" placeholder="Contoh: jonggon" />
+                </label>
+              </div>
+              <div class="table-frame" id="table-desa-index"></div>
+            </article>
+          </section>
+
+          <section id="analisis" class="section-card">
+            <span class="pill-note">Analisis lanjutan</span>
+            <div class="section-note">
+              Bagian ini menempatkan IID desa sebagai outcome utama. IKD desa dibaca sebagai komplemen
+              <code>1 - IID</code>, sehingga ketika IID desa naik maka IKD desa akan turun.
             </div>
-            <div class="table-frame" id="table-variable-glossary"></div>
-          </article>
-        </section>
+
+            <article class="card-shell">
+              <div class="card-header">
+                <div>
+                  <h3>Unduh data analisis lanjutan</h3>
+                  <p class="helper-text">Tersedia dalam Excel gabungan dan CSV per tabel.</p>
+                </div>
+              </div>
+              <div class="download-grid" id="download-links"></div>
+            </article>
+
+            <nav class="tab-list subtab-nav" aria-label="Analisis lanjutan">
+              <button class="tab-chip is-active" data-analysis-tab="dimensi">Determinasi Dimensi</button>
+              <button class="tab-chip" data-analysis-tab="variabel">Determinasi Variabel</button>
+              <button class="tab-chip" data-analysis-tab="oat">Sensitivitas OAT</button>
+              <button class="tab-chip" data-analysis-tab="shapley">Shapley</button>
+            </nav>
+
+            <div class="analysis-panel is-active" data-analysis-panel="dimensi">
+              <div class="chart-grid two-up">
+                <article class="card-shell">
+                  <div class="card-header">
+                    <h3>Koefisien determinasi dimensi terhadap IID desa</h3>
+                  </div>
+                  <div class="chart-frame" id="chart-dimension-determinant"></div>
+                </article>
+
+                <article class="card-shell">
+                  <div class="card-header">
+                    <h3>Tabel determinasi dimensi</h3>
+                  </div>
+                  <div class="table-frame" id="table-dimension-determinant"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="analysis-panel" data-analysis-panel="variabel">
+              <div class="chart-grid two-up">
+                <article class="card-shell">
+                  <div class="card-header between">
+                    <div>
+                      <h3>Koefisien determinasi indikator</h3>
+                    </div>
+                    <div class="control-group">
+                      <label class="inline-control">
+                        <span>Dimensi</span>
+                        <select id="variable-dimension-filter"></select>
+                      </label>
+                      <label class="inline-control">
+                        <span>Metrik</span>
+                        <select id="variable-metric-filter"></select>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="chart-frame" id="chart-variable-determinant"></div>
+                </article>
+
+                <article class="card-shell">
+                  <div class="card-header">
+                    <h3>Tabel determinasi variabel</h3>
+                  </div>
+                  <div class="table-frame" id="table-variable-determinant"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="analysis-panel" data-analysis-panel="oat">
+              <div class="chart-grid two-up">
+                <article class="card-shell">
+                  <div class="card-header">
+                    <div>
+                      <h3>Sensitivitas OAT</h3>
+                      <p class="helper-text">
+                        Simulasi OAT menaikkan satu poin pada satu dimensi pada skala 0-100, lalu IID dihitung ulang.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="chart-frame" id="chart-oat"></div>
+                </article>
+
+                <article class="card-shell">
+                  <div class="card-header">
+                    <h3>Tabel sensitivitas OAT</h3>
+                  </div>
+                  <div class="table-frame" id="table-oat"></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="analysis-panel" data-analysis-panel="shapley">
+              <div class="chart-grid two-up">
+                <article class="card-shell">
+                  <div class="card-header between">
+                    <div>
+                      <h3>Kontribusi Shapley indikator</h3>
+                    </div>
+                    <div class="control-group">
+                      <label class="inline-control">
+                        <span>Dimensi</span>
+                        <select id="shapley-dimension-filter"></select>
+                      </label>
+                      <label class="inline-control">
+                        <span>Metrik</span>
+                        <select id="shapley-metric-filter"></select>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="chart-frame" id="chart-shapley"></div>
+                </article>
+
+                <article class="card-shell">
+                  <div class="card-header">
+                    <h3>Tabel Shapley</h3>
+                  </div>
+                  <div class="table-frame" id="table-shapley"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section id="variabel" class="section-card">
+            <span class="pill-note">Penjelasan variabel</span>
+            <div class="section-note">
+              Pakaikan filter dimensi dan kata kunci untuk membaca definisi, sumber nilai, dan aturan skoring setiap
+              indikator atau dimensi.
+            </div>
+
+            <article class="card-shell">
+              <div class="card-header between">
+                <div>
+                  <h3>Kamus indikator dan dimensi</h3>
+                </div>
+                <div class="control-group">
+                  <label class="inline-control">
+                    <span>Dimensi</span>
+                    <select id="variable-glossary-dimension"></select>
+                  </label>
+                  <label class="inline-search">
+                    <span>Cari</span>
+                    <input id="variable-glossary-search" type="search" placeholder="Contoh: akses internet" />
+                  </label>
+                </div>
+              </div>
+              <div class="table-frame" id="table-variable-glossary"></div>
+            </article>
+          </section>
+
+          <section id="tabel" class="section-card">
+            <span class="pill-note">Eksplorasi tabel</span>
+            <div class="section-note">
+              Pilih tabel yang sudah dibundel ke publikasi Vercel untuk melihat deskripsi, ringkasan struktur, dan
+              preview isi datanya.
+            </div>
+
+            <article class="card-shell">
+              <div class="card-header between">
+                <div>
+                  <h3>Eksplorasi tabel hasil</h3>
+                </div>
+                <label class="inline-control">
+                  <span>Pilih tabel</span>
+                  <select id="table-explorer-select"></select>
+                </label>
+              </div>
+
+              <div class="table-description" id="table-explorer-description"></div>
+
+              <div class="chart-grid two-up compact-gap">
+                <div class="table-frame" id="table-explorer-overview"></div>
+                <div class="table-frame" id="table-explorer-columns"></div>
+              </div>
+
+              <div class="table-frame" id="table-explorer-preview"></div>
+            </article>
+          </section>
+        </div>
       </main>
     </div>
   </body>
